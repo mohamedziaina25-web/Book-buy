@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلّم إرشاد حج وعمرة — كتاب مطبوع ونسخة PDF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a2540;
+            --navy-dark: #051526;
+            --gold: #d99b26;
+            --gold-light: #fef3c7;
+            --cream: #fffdf7;
+            --green: #15803d;
+            --green-dark: #116631;
+            --bg: #f1f5f9;
+            --text: #0f172a;
+            --muted: #475569;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 14px 60px;
+        }
+
+        /* --- الشريط العلوي --- */
+        .top-bar {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+            color: var(--white);
+            text-align: center;
+            padding: 13px 14px;
+            font-weight: 800;
+            font-size: 0.94rem;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .top-bar span {
+            color: #fde68a;
+        }
+
+        /* --- بطاقة الكتاب --- */
+        .book-card {
+            background: var(--white);
+            border-radius: 26px;
+            padding: 22px 16px;
+            margin-top: 18px;
+            box-shadow: 0 14px 32px rgba(10, 37, 64, 0.1);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: var(--navy);
+            color: #fde68a;
+            font-weight: 900;
+            font-size: 0.88rem;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .book-title {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 6px;
+        }
+
+        .book-sub {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .poster-box {
+            background: var(--cream);
+            border: 2px solid #f3e4bc;
+            border-radius: 20px;
+            padding: 8px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+        }
+
+        /* --- بطاقتا النسختين --- */
+        .editions-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .edition-box {
+            border-radius: 18px;
+            padding: 16px 12px;
+            border: 2px solid #cbd5e1;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .edition-box.print {
+            border-color: var(--navy);
+        }
+
+        .edition-box.pdf {
+            border-color: #b91c1c;
+            background: #fffafa;
+        }
+
+        .edition-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .edition-box.print .edition-tag {
+            background: var(--navy);
+        }
+
+        .edition-box.pdf .edition-tag {
+            background: #b91c1c;
+        }
+
+        .edition-name {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .edition-price {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .edition-box.pdf .edition-price {
+            color: #b91c1c;
+        }
+
+        .edition-note {
+            font-size: 0.84rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        /* --- ماذا ستحصل عليه --- */
+        .benefits-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: right;
+        }
+
+        .benefits-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .benefits-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .benefits-list li::before {
+            content: "✔ ";
+            color: var(--gold);
+            font-weight: 900;
+        }
+
+        /* --- نموذج الطلب --- */
+        .order-card {
+            background: var(--white);
+            border-radius: 26px;
+            padding: 26px 18px;
+            margin-top: 22px;
+            box-shadow: 0 14px 32px rgba(10, 37, 64, 0.12);
+            border: 2px solid var(--navy);
+        }
+
+        .order-title {
+            text-align: center;
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .order-hint {
+            text-align: center;
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.94rem;
+            margin-bottom: 7px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.96rem;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--navy);
+        }
+
+        /* --- اختيار النسخة --- */
+        .format-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .format-option {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 10px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .format-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .format-option strong {
+            font-size: 1.02rem;
+            font-weight: 900;
+        }
+
+        .format-option span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .format-option:has(input:checked) {
+            background: var(--navy);
+            color: #fde68a;
+            border-color: var(--navy);
+        }
+
+        /* --- الكمية --- */
+        .qty-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 12px;
+            gap: 8px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            background: var(--navy);
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .qty-input {
+            width: 58px !important;
+            text-align: center;
+            font-weight: 900;
+            padding: 6px !important;
+        }
+
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .delivery-option input {
+            width: auto;
+            accent-color: var(--navy);
+        }
+
+        .pdf-info-banner {
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            color: #7f1d1d;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        /* --- ملخص الفاتورة --- */
+        .summary-box {
+            background: var(--cream);
+            border: 1.5px dashed var(--gold);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 18px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            margin-top: 6px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #d99b26, #b87d14);
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(217, 155, 38, 0.35);
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            filter: brightness(0.95);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .status-msg {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border: 1px solid #fca5a5;
+        }
+
+        /* --- نافذة تأكيد الطلب --- */
+        .confirmation-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 21, 38, 0.75);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 9999;
+        }
+
+        .confirmation-overlay.active {
+            display: flex;
+        }
+
+        .confirmation-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            border: 2px solid var(--gold);
+        }
+
+        .success-icon-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.1rem;
+            font-weight: 900;
+            margin: 0 auto 14px;
+        }
+
+        .confirmation-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+        }
+
+        .confirmation-text {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .receipt-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: right;
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .close-confirm-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--navy);
+            color: var(--white);
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        @media (max-width: 560px) {
+            .editions-preview, .benefits-list, .row-2, .format-grid, .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+            .book-title {
+                font-size: 1.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>معرفة أعمق .. إرشاد أفضل</span> • متوفر الآن بنسخة مطبوعة (69 ولاية) ونسخة رقمية PDF
+    </div>
+
+    <div class="container">
+        <!-- بطاقة عرض الكتاب -->
+        <section class="book-card">
+            <span class="badge-pill">دليل عملي شامل للمرشد السياحي والمعتمر</span>
+            <h1 class="book-title">كتاب: تعلّم إرشاد حج وعمرة</h1>
+            <p class="book-sub">كتاب يجمع بين التأصيل العلمي والتوجيه الإيماني من واقع المناسك والمزارات المقدسة</p>
+
+            <div class="poster-box">
+                <img src="./book-banner.png" alt="كتاب تعلم إرشاد حج وعمرة" class="poster-img" onerror="this.parentElement.style.display='none'">
+            </div>
+
+            <div class="editions-preview">
+                <div class="edition-box print">
+                    <span class="edition-tag">النسخة الورقية</span>
+                    <div class="edition-name">كتاب مطبوع</div>
+                    <div class="edition-price">2500 دج</div>
+                    <div class="edition-note">توصيل إلى 69 ولاية + الدفع عند الاستلام</div>
+                </div>
+
+                <div class="edition-box pdf">
+                    <span class="edition-tag">النسخة الرقمية</span>
+                    <div class="edition-name">ملف PDF</div>
+                    <div class="edition-price">1200 دج</div>
+                    <div class="edition-note">تسليم فوري عبر واتساب أو البريد الإلكتروني</div>
+                </div>
+            </div>
+
+            <div class="benefits-box">
+                <h2 class="benefits-title">ماذا ستحصل عليه في هذا الكتاب؟</h2>
+                <ul class="benefits-list">
+                    <li>محتوى علمي مبسط وموثوق</li>
+                    <li>دليل عملي من واقع المناسك</li>
+                    <li>محاضرات ومواقف تُقدّم للمعتمرين</li>
+                    <li>نبذة عن أبرز مزارات مكة والمدينة</li>
+                    <li>مناسب للمرشدين ولكل المهتمين</li>
+                    <li>محتوى منظم وسهل الفهم</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- نموذج الطلب -->
+        <section class="order-card" id="order-section">
+            <h2 class="order-title">اطلب نسختك الآن</h2>
+            <p class="order-hint">اختر النسخة المناسبة لك (مطبوعة أو PDF) وأكمل بياناتك</p>
+
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>اختر نوع النسخة *</label>
+                    <div class="format-grid">
+                        <label class="format-option">
+                            <input type="radio" name="bookFormat" value="print" checked>
+                            <strong>📘 النسخة الورقية (مطبوع)</strong>
+                            <span>2500 دج + التوصيل</span>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="bookFormat" value="pdf">
+                            <strong>📄 النسخة الرقمية (PDF)</strong>
+                            <span>1200 دج — تسليم فوري</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="firstName">الاسم *</label>
+                        <input type="text" id="firstName" required placeholder="مثال: محمد">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">اللقب *</label>
+                        <input type="text" id="lastName" required placeholder="مثال: بن عبد الله">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف (يفضّل واتساب) *</label>
+                    <input type="tel" id="phone" required pattern="[0-9+\s]{9,15}" placeholder="05 / 06 / 07 ...">
+                </div>
+
+                <!-- حقول خاصة بالنسخة الورقية المطبوعة -->
+                <div id="printFields">
+                    <div class="form-group">
+                        <label for="quantity">الكمية المطلوبة *</label>
+                        <div class="qty-box">
+                            <span style="font-weight:700; color:var(--muted); font-size:0.9rem;">عدد النسخ (2500 دج / نسخة)</span>
+                            <div class="qty-controls">
+                                <button type="button" class="qty-btn" id="minusBtn" aria-label="إنقاص">−</button>
+                                <input type="number" id="quantity" class="qty-input" value="1" min="1" max="100">
+                                <button type="button" class="qty-btn" id="plusBtn" aria-label="زيادة">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label for="wilaya">الولاية (69 ولاية) *</label>
+                            <select id="wilaya" required>
+                                <option value="">اختر الولاية</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="commune">البلدية *</label>
+                            <select id="commune" required>
+                                <option value="">اختر البلدية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع التوصيل *</label>
+                        <div class="delivery-grid">
+                            <label class="delivery-option">
+                                <input type="radio" name="deliveryType" value="desk" checked>
+                                <span>إلى المكتب (Stop Desk)</span>
+                            </label>
+                            <label class="delivery-option">
+                                <input type="radio" name="deliveryType" value="home">
+                                <span>إلى المنزل (À domicile)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حقول خاصة بالنسخة الرقمية PDF -->
+                <div id="pdfFields" style="display:none;">
+                    <div class="pdf-info-banner" style="display:block;">
+                        ⚡ سيتم التواصل معك فوراً بعد تأكيد الطلب لإرسال ملف PDF عالي الجودة عبر واتساب أو البريد الإلكتروني.
+                    </div>
+                    <div class="form-group">
+                        <label for="emailInput">البريد الإلكتروني (اختياري لاستلام نسخة إضافية)</label>
+                        <input type="email" id="emailInput" placeholder="example@gmail.com">
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>النسخة المختارة:</span>
+                        <span id="summaryFormatText">النسخة الورقية (كتاب مطبوع)</span>
+                    </div>
+                    <div class="summary-row" id="summaryQtyRow">
+                        <span>الكمية:</span>
+                        <span id="summaryQtyText">1</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>سعر الكتاب:</span>
+                        <span id="summaryBookPrice">2500 دج</span>
+                    </div>
+                    <div class="summary-row" id="summaryShippingRow">
+                        <span>سعر التوصيل (<span id="deliveryLabelText">إلى المكتب</span>):</span>
+                        <span id="summaryShippingPrice">0 دج</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>المجموع الكلي:</span>
+                        <span id="summaryTotalPrice">2500 دج</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">اطلب الآن</button>
+                <div class="status-msg" id="statusMsg"></div>
+            </form>
+        </section>
+    </div>
+
+    <!-- نافذة تأكيد الطلب للزبون -->
+    <div class="confirmation-overlay" id="confirmationModal" role="dialog" aria-modal="true">
+        <div class="confirmation-card">
+            <div class="success-icon-circle">✓</div>
+            <h3 class="confirmation-title">تم استلام طلبك بنجاح</h3>
+            <p class="confirmation-text" id="confirmMessageText">سيتم تأكيد طلبك والاتصال بك في أقرب وقت لتحديد موعد التوصيل.</p>
+            <div class="receipt-box" id="receiptDetails"></div>
+            <button type="button" class="close-confirm-btn" id="closeConfirmBtn">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        // إعدادات بوت التلجرام (@Shopzia_bot)
+        const TELEGRAM_BOT_TOKEN = "9062514091:AAHm62piMF5Gxg7G8TywFpm0Ap0AIiITTyw";
+        const TELEGRAM_CHAT_ID = "5141147404";
+
+        // أسعار النسختين (يمكنك تعديلها هنا في أي وقت)
+        const PRINT_PRICE = 2500;
+        const PDF_PRICE = 1200;
+
+        const wilayas69 = [
+            { code: "01", name: "أدرار", desk: 800, home: 1150, communes: ["أدرار", "رقان", "تسابيت", "أولف", "فنوغيل"] },
+            { code: "02", name: "الشلف", desk: 450, home: 700, communes: ["الشلف", "تنس", "أبو الحسن", "وادي الفضة", "بوقادير"] },
+            { code: "03", name: "الأغواط", desk: 600, home: 850, communes: ["الأغواط", "آفلو", "قصر الحيران", "عين ماضي", "بريدة"] },
+            { code: "04", name: "أم البواقي", desk: 450, home: 700, communes: ["أم البواقي", "عين البيضاء", "عين مليلة", "مسكيانة", "سيقوس"] },
+            { code: "05", name: "باتنة", desk: 450, home: 700, communes: ["باتنة", "بريكة", "أريس", "مروانة", "عين التوتة"] },
+            { code: "06", name: "بجاية", desk: 450, home: 700, communes: ["بجاية", "أقبو", "تازملت", "خراطة", "سيدي عيش"] },
+            { code: "07", name: "بسكرة", desk: 550, home: 800, communes: ["بسكرة", "سيدي عقبة", "طولقة", "أولاد جلال (سابقاً)", "الوطاية"] },
+            { code: "08", name: "بشار", desk: 750, home: 1050, communes: ["بشار", "القنادسة", "العبادلة", "بني ونيف", "لحمر"] },
+            { code: "09", name: "البليدة", desk: 400, home: 600, communes: ["البليدة", "بوفاريك", "الأربعاء", "مفتاح", "بني تامو"] },
+            { code: "10", name: "البويرة", desk: 450, home: 700, communes: ["البويرة", "الأخضرية", "سور الغزلان", "عين بسام", "مشدالة"] },
+            { code: "11", name: "تمنراست", desk: 950, home: 1300, communes: ["تمنراست", "تازروك", "أباليسا", "إدلس"] },
+            { code: "12", name: "تبسة", desk: 500, home: 750, communes: ["تبسة", "العوينات", "الشريعة", "بئر العاتر", "الونزة"] },
+            { code: "13", name: "تلمسان", desk: 450, home: 700, communes: ["تلمسان", "مغنية", "الغزوات", "سبدو", "رمشي"] },
+            { code: "14", name: "تيارت", desk: 400, home: 650, communes: ["تيارت", "السوقر", "فرندة", "مهدية", "قصر الشلالة", "رحوية", "دحموني"] },
+            { code: "15", name: "تيزي وزو", desk: 450, home: 700, communes: ["تيزي وزو", "عزازقة", "ذراع الميزان", "الأربعاء ناث إيراثن", "تيقزيرت"] },
+            { code: "16", name: "الجزائر", desk: 350, home: 550, communes: ["الجزائر الوسطى", "باب الزوار", "الحراش", "بئر مراد رايس", "الشراقة", "الدار البيضاء", "حسين داي"] },
+            { code: "17", name: "الجلفة", desk: 550, home: 800, communes: ["الجلفة", "مسعد", "عين وسارة", "حاسي بحبح", "فيض البطمة"] },
+            { code: "18", name: "جيجل", desk: 450, home: 700, communes: ["جيجل", "الطاهير", "الميلية", "الشقفة", "زيامة منصورية"] },
+            { code: "19", name: "سطيف", desk: 400, home: 650, communes: ["سطيف", "العلمة", "عين ولمان", "بوقاعة", "عين أرنات"] },
+            { code: "20", name: "سعيدة", desk: 450, home: 700, communes: ["سعيدة", "الحساسنة", "يوب", "سيدي بوبكر", "أولاد خالد"] },
+            { code: "21", name: "سكيكدة", desk: 450, home: 700, communes: ["سكيكدة", "عزابة", "القل", "تمالوس", "الحروش"] },
+            { code: "22", name: "سيدي بلعباس", desk: 450, home: 700, communes: ["سيدي بلعباس", "تلاغ", "بن باديس", "سفيزف", "رأس الماء"] },
+            { code: "23", name: "عنابة", desk: 450, home: 700, communes: ["عنابة", "الحجار", "البوني", "برحال", "شطايبي"] },
+            { code: "24", name: "قالمة", desk: 450, home: 700, communes: ["قالمة", "وادي الزناتي", "بوشقوف", "هيليوبوليس", "قلعة بوصبع"] },
+            { code: "25", name: "قسنطينة", desk: 400, home: 650, communes: ["قسنطينة", "الخروب", "عين السمارة", "حامة بوزيان", "زيغود يوسف"] },
+            { code: "26", name: "المدية", desk: 450, home: 700, communes: ["المدية", "البرواقية", "قصر البخاري", "بني سليمان", "تابلاط"] },
+            { code: "27", name: "مستغانم", desk: 450, home: 700, communes: ["مستغانم", "سيدي علي", "عين تادلس", "ماسرة", "حاسي ماماش"] },
+            { code: "28", name: "المسيلة", desk: 500, home: 750, communes: ["المسيلة", "بوسعادة", "سيدي عيسى", "مقرة", "حمام الضلعة"] },
+            { code: "29", name: "معسكر", desk: 450, home: 700, communes: ["معسكر", "سيق", "المحمدية", "تيغنيف", "غريس"] },
+            { code: "30", name: "ورقلة", desk: 650, home: 950, communes: ["ورقلة", "حاسي مسعود", "الرويسات", "أنقوسة", "سيدي خويلد"] },
+            { code: "31", name: "وهران", desk: 400, home: 600, communes: ["وهران", "بئر الجير", "السانيا", "أرزيو", "عين الترك", "قديل"] },
+            { code: "32", name: "البيض", desk: 650, home: 900, communes: ["البيض", "الأبيض سيدي الشيخ", "بريزينة", "بوقطب", "الرقاصة"] },
+            { code: "33", name: "إليزي", desk: 950, home: 1300, communes: ["إليزي", "إن أمناس", "الدبداب", "برج عمر إدريس"] },
+            { code: "34", name: "برج بوعريريج", desk: 450, home: 700, communes: ["برج بوعريريج", "رأس الوادي", "المنصورة", "مجانة", "برج الغدير"] },
+            { code: "35", name: "بومرداس", desk: 400, home: 650, communes: ["بومرداس", "الثنية", "برج منايل", "خميس الخشنة", "دلس"] },
+            { code: "36", name: "الطارف", desk: 500, home: 750, communes: ["الطارف", "القالة", "بن مهيدي", "الذرعان", "بوثلجة"] },
+            { code: "37", name: "تندوف", desk: 900, home: 1250, communes: ["تندوف", "أم العسل"] },
+            { code: "38", name: "تيسمسيلت", desk: 450, home: 700, communes: ["تيسمسيلت", "ثنية الأحد", "برج الأمير عبد القادر", "خميستي", "لرجام"] },
+            { code: "39", name: "الوادي", desk: 650, home: 950, communes: ["الوادي", "الرباح", "الدبيلة", "البياضة", "قمار"] },
+            { code: "40", name: "خنشلة", desk: 500, home: 750, communes: ["خنشلة", "قايس", "ششار", "أولاد رشاش", "بابار"] },
+            { code: "41", name: "سوق أهراس", desk: 500, home: 750, communes: ["سوق أهراس", "سدراتة", "تاورة", "الحدادة", "المراهنة"] },
+            { code: "42", name: "تيبازة", desk: 400, home: 650, communes: ["تيبازة", "القليعة", "شرشال", "حجوط", "فوكة"] },
+            { code: "43", name: "ميلة", desk: 450, home: 700, communes: ["ميلة", "شلغوم العيد", "فرجيوة", "تاجنانت", "وادي النجاء"] },
+            { code: "44", name: "عين الدفلى", desk: 450, home: 700, communes: ["عين الدفلى", "خميس مليانة", "العطاف", "مليانة", "جندل"] },
+            { code: "45", name: "النعامة", desk: 650, home: 900, communes: ["النعامة", "المشرية", "عين الصفراء", "مغرار", "عسلة"] },
+            { code: "46", name: "عين تموشنت", desk: 450, home: 700, communes: ["عين تموشنت", "بني صاف", "حمام بوحجر", "العامرية", "المالح"] },
+            { code: "47", name: "غرداية", desk: 650, home: 950, communes: ["غرداية", "متليلي", "المنيعة (سابقاً)", "القرارة", "بريان", "ضاية بن ضحوة"] },
+            { code: "48", name: "غليزان", desk: 450, home: 700, communes: ["غليزان", "وادي رهيو", "مازونة", "الحمادنة", "زمورة"] },
+            { code: "49", name: "تيميمون", desk: 850, home: 1200, communes: ["تيميمون", "أوقروت", "شروين", "تينركوك"] },
+            { code: "50", name: "برج باجي مختار", desk: 950, home: 1300, communes: ["برج باجي مختار", "تيمياوين"] },
+            { code: "51", name: "أولاد جلال", desk: 550, home: 800, communes: ["أولاد جلال", "سيدي خالد", "الدوسن", "رأس الميعاد"] },
+            { code: "52", name: "بني عباس", desk: 800, home: 1150, communes: ["بني عباس", "إقلي", "كرزاز", "تامترت"] },
+            { code: "53", name: "عين صالح", desk: 900, home: 1250, communes: ["عين صالح", "فقارة الزوى", "إن غار"] },
+            { code: "54", name: "عين قزام", desk: 950, home: 1300, communes: ["عين قزام", "تينزواتين"] },
+            { code: "55", name: "تقرت", desk: 650, home: 950, communes: ["تقرت", "تماسين", "المقارين", "الحجيرة"] },
+            { code: "56", name: "جانت", desk: 950, home: 1300, communes: ["جانت", "برج الحواس"] },
+            { code: "57", name: "المغير", desk: 650, home: 950, communes: ["المغير", "جامعة", "سطيل", "أم الطيور"] },
+            { code: "58", name: "المنيعة", desk: 750, home: 1050, communes: ["المنيعة", "حاسي الفحل", "حاسي القارة"] },
+            { code: "59", name: "أفلو", desk: 600, home: 850, communes: ["أفلو", "سيدي مخلوف", "الحويطة", "الغيشة"] },
+            { code: "60", name: "بريكة", desk: 500, home: 750, communes: ["بريكة", "رأس العيون", "بيضاء برج", "سقانة"] },
+            { code: "61", name: "قصر الشلالة", desk: 450, home: 700, communes: ["قصر الشلالة", "زمالة الأمير عبد القادر", "سرغين", "عين الذهب"] },
+            { code: "62", name: "مسعد", desk: 600, home: 850, communes: ["مسعد", "دلدول", "قطارة", "سلمانة"] },
+            { code: "63", name: "بوسعادة", desk: 550, home: 800, communes: ["بوسعادة", "أولاد سيدي إبراهيم", "جبل أمساعد", "الهامل"] },
+            { code: "64", name: "الأبيض سيدي الشيخ", desk: 700, home: 1000, communes: ["الأبيض سيدي الشيخ", "بوسمغون", "الشقيق", "عرباوة"] },
+            { code: "65", name: "القنطرة", desk: 600, home: 850, communes: ["القنطرة", "عين زعطوط", "وتاية", "البرانس"] },
+            { code: "66", name: "بئر العاتر", desk: 550, home: 800, communes: ["بئر العاتر", "نقرين", "فركان", "أم علي"] },
+            { code: "67", name: "العريشة", desk: 550, home: 800, communes: ["العريشة", "سبدو", "البشير", "العين الكبيرة"] },
+            { code: "68", name: "قصر البخاري", desk: 500, home: 750, communes: ["قصر البخاري", "شلالة العذاورة", "سانق", "عزيز"] },
+            { code: "69", name: "المانعة", desk: 700, home: 1000, communes: ["المانعة", "حاسي الغلة", "تامولقة", "وادي الصباح"] }
+        ];
+
+        const formatRadios = document.querySelectorAll('input[name="bookFormat"]');
+        const printFieldsEl = document.getElementById("printFields");
+        const pdfFieldsEl = document.getElementById("pdfFields");
+        const wilayaEl = document.getElementById("wilaya");
+        const communeEl = document.getElementById("commune");
+        const quantityEl = document.getElementById("quantity");
+        const minusBtn = document.getElementById("minusBtn");
+        const plusBtn = document.getElementById("plusBtn");
+
+        const summaryFormatText = document.getElementById("summaryFormatText");
+        const summaryQtyRow = document.getElementById("summaryQtyRow");
+        const summaryQtyText = document.getElementById("summaryQtyText");
+        const summaryBookPrice = document.getElementById("summaryBookPrice");
+        const summaryShippingRow = document.getElementById("summaryShippingRow");
+        const deliveryLabelText = document.getElementById("deliveryLabelText");
+        const summaryShippingPrice = document.getElementById("summaryShippingPrice");
+        const summaryTotalPrice = document.getElementById("summaryTotalPrice");
+
+        const orderForm = document.getElementById("orderForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const statusMsg = document.getElementById("statusMsg");
+        const confirmationModal = document.getElementById("confirmationModal");
+        const confirmMessageText = document.getElementById("confirmMessageText");
+        const receiptDetailsEl = document.getElementById("receiptDetails");
+        const closeConfirmBtn = document.getElementById("closeConfirmBtn");
+
+        wilayas69.forEach((w, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = `${w.code} - ${w.name}`;
+            wilayaEl.appendChild(opt);
+        });
+
+        function getSelectedFormat() {
+            return document.querySelector('input[name="bookFormat"]:checked').value;
+        }
+
+        function getQuantity() {
+            const q = parseInt(quantityEl.value, 10);
+            return isNaN(q) || q < 1 ? 1 : q;
+        }
+
+        function getDeliveryType() {
+            return document.querySelector('input[name="deliveryType"]:checked').value;
+        }
+
+        function updateUI(repopulateCommunes = true) {
+            const format = getSelectedFormat();
+
+            if (format === "pdf") {
+                printFieldsEl.style.display = "none";
+                pdfFieldsEl.style.display = "block";
+                wilayaEl.required = false;
+                communeEl.required = false;
+
+                summaryFormatText.textContent = "النسخة الرقمية (ملف PDF)";
+                summaryQtyRow.style.display = "none";
+                summaryShippingRow.style.display = "none";
+                summaryBookPrice.textContent = `${PDF_PRICE} دج`;
+                summaryTotalPrice.textContent = `${PDF_PRICE} دج`;
+                return;
+            }
+
+            // النسخة الورقية المطبوعة
+            printFieldsEl.style.display = "block";
+            pdfFieldsEl.style.display = "none";
+            wilayaEl.required = true;
+            communeEl.required = true;
+
+            const qty = getQuantity();
+            const dType = getDeliveryType();
+            const booksTotal = PRINT_PRICE * qty;
+
+            summaryFormatText.textContent = "النسخة الورقية (كتاب مطبوع)";
+            summaryQtyRow.style.display = "flex";
+            summaryShippingRow.style.display = "flex";
+            summaryQtyText.textContent = String(qty);
+            summaryBookPrice.textContent = `${booksTotal} دج`;
+            deliveryLabelText.textContent = dType === "desk" ? "إلى المكتب" : "إلى المنزل";
+
+            const idx = wilayaEl.value;
+            if (idx === "") {
+                if (repopulateCommunes) {
+                    communeEl.innerHTML = '<option value="">اختر البلدية</option>';
+                }
+                summaryShippingPrice.textContent = "0 دج";
+                summaryTotalPrice.textContent = `${booksTotal} دج`;
+                return;
+            }
+
+            const w = wilayas69[Number(idx)];
+            if (repopulateCommunes) {
+                const prev = communeEl.value;
+                communeEl.innerHTML = '<option value="">اختر البلدية</option>';
+                w.communes.forEach(c => {
+                    const opt = document.createElement("option");
+                    opt.value = c;
+                    opt.textContent = c;
+                    if (c === prev) opt.selected = true;
+                    communeEl.appendChild(opt);
+                });
+            }
+
+            const shipping = dType === "desk" ? w.desk : w.home;
+            summaryShippingPrice.textContent = `${shipping} دج`;
+            summaryTotalPrice.textContent = `${booksTotal + shipping} دج`;
+        }
+
+        formatRadios.forEach(r => r.addEventListener("change", () => updateUI(false)));
+        wilayaEl.addEventListener("change", () => updateUI(true));
+        document.querySelectorAll('input[name="deliveryType"]').forEach(r => {
+            r.addEventListener("change", () => updateUI(false));
+        });
+
+        minusBtn.addEventListener("click", () => {
+            const q = getQuantity();
+            if (q > 1) {
+                quantityEl.value = String(q - 1);
+                updateUI(false);
+            }
+        });
+
+        plusBtn.addEventListener("click", () => {
+            quantityEl.value = String(getQuantity() + 1);
+            updateUI(false);
+        });
+
+        quantityEl.addEventListener("input", () => {
+            if (quantityEl.value !== "") updateUI(false);
+        });
+
+        quantityEl.addEventListener("blur", () => {
+            quantityEl.value = String(getQuantity());
+            updateUI(false);
+        });
+
+        closeConfirmBtn.addEventListener("click", () => {
+            confirmationModal.classList.remove("active");
+        });
+
+        confirmationModal.addEventListener("click", (e) => {
+            if (e.target === confirmationModal) confirmationModal.classList.remove("active");
+        });
+
+        orderForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const format = getSelectedFormat();
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+
+            let messageText = "";
+            let receiptHTML = "";
+
+            if (format === "pdf") {
+                const email = document.getElementById("emailInput").value.trim() || "غير محدد";
+                messageText =
+`📄 طلب نسخة رقمية (PDF) — كتاب تعلّم إرشاد حج وعمرة
+👤 الاسم واللقب: ${firstName} ${lastName}
+📞 الهاتف / واتساب: ${phone}
+📧 البريد الإلكتروني: ${email}
+🧾 المجموع الكلي: ${PDF_PRICE} دج`;
+
+                receiptHTML =
+                    `<div><strong>الزبون:</strong> ${firstName} ${lastName} (${phone})</div>` +
+                    `<div><strong>المنتج:</strong> كتاب تعلّم إرشاد حج وعمرة — نسخة رقمية PDF</div>` +
+                    `<div><strong>طريقة الاستلام:</strong> إرسال فوري عبر واتساب / البريد الإلكتروني</div>` +
+                    `<div><strong>المجموع الكلي:</strong> ${PDF_PRICE} دج</div>`;
+            } else {
+                const idx = wilayaEl.value;
+                if (idx === "") return;
+                const w = wilayas69[Number(idx)];
+                const commune = communeEl.value;
+                const qty = getQuantity();
+                const dType = getDeliveryType();
+                const deliveryText = dType === "desk" ? "إلى المكتب (Stop Desk)" : "إلى المنزل (À domicile)";
+                const booksTotal = PRINT_PRICE * qty;
+                const shipping = dType === "desk" ? w.desk : w.home;
+                const total = booksTotal + shipping;
+
+                messageText =
+`📘 طلب نسخة مطبوعة — كتاب تعلّم إرشاد حج وعمرة
+👤 الاسم واللقب: ${firstName} ${lastName}
+📞 الهاتف: ${phone}
+🔢 الكمية: ${qty}
+📍 الولاية: ${w.code} - ${w.name}
+🏘️ البلدية: ${commune}
+🚚 التوصيل: ${deliveryText}
+💰 سعر الكتب (${qty} × ${PRINT_PRICE}): ${booksTotal} دج
+🚚 سعر التوصيل: ${shipping} دج
+🧾 المجموع الكلي: ${total} دج`;
+
+                receiptHTML =
+                    `<div><strong>الزبون:</strong> ${firstName} ${lastName} (${phone})</div>` +
+                    `<div><strong>المنتج:</strong> كتاب تعلّم إرشاد حج وعمرة — نسخة ورقية مطبوعة (الكمية: ${qty})</div>` +
+                    `<div><strong>التوصيل:</strong> ${w.code} - ${w.name} / ${commune} (${deliveryText})</div>` +
+                    `<div><strong>المجموع الكلي:</strong> ${total} دج</div>`;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "جاري إرسال الطلب...";
+            statusMsg.style.display = "none";
+
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: messageText
+                    })
+                });
+
+                const data = await res.json();
+                if (!data.ok) throw new Error("TELEGRAM_ERROR");
+
+                confirmMessageText.textContent = format === "pdf"
+                    ? "سيتم تأكيد طلبك والاتصال بك فوراً لإرسال النسخة الرقمية (PDF)."
+                    : "سيتم تأكيد طلبك والاتصال بك في أقرب وقت لتحديد موعد التوصيل.";
+
+                receiptDetailsEl.innerHTML = receiptHTML;
+                confirmationModal.classList.add("active");
+                orderForm.reset();
+                document.querySelector('input[name="bookFormat"][value="print"]').checked = true;
+                quantityEl.value = "1";
+                updateUI(true);
+            } catch (err) {
+                statusMsg.className = "status-msg status-error";
+                statusMsg.textContent = "تعذر إرسال الطلب حالياً. تأكد من الاتصال بالإنترنت.";
+                statusMsg.style.display = "block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "اطلب الآن";
+            }
+        });
+
+        updateUI(true);
+    </script>
+</body>
+</html>
